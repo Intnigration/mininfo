@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معرفة</title>
+<meta name="claude:search" content="معرفة تطبيق بسيط يعطيك موضوعًا واحدًا كل يوم من فئات الثقافة العامة مثل العلوم والتاريخ والاقتصاد، مع روابط للتعلم وتذكير يومي. تستطيع تفعيل الفئات وإضافة أفكارك. يشبه تطبيقات المعلومة اليومية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F6F3EC;--card:#FFF;--ink:#1D2540;--mute:#666C85;--acc:#34498F;--gold:#B4741A;--line:#E1DCCF;--ring:#E4E7F2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162A;--card:#1C2240;--ink:#E9ECF8;--mute:#9AA2C2;--acc:#8FA6FF;--gold:#E8B25A;--line:#2B3358;--ring:#262E52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12162A;--card:#1C2240;--ink:#E9ECF8;--mute:#9AA2C2;--acc:#8FA6FF;--gold:#E8B25A;--line:#2B3358;--ring:#262E52;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;max-width:480px;margin-inline:auto;padding:16px 16px 96px}
+h1,h2{margin:0;font-weight:700}h1{font-size:30px}h2{font-size:21px;margin-bottom:6px}
+.sub{color:var(--mute);font-size:15px;margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.tag{display:inline-block;background:var(--ring);color:var(--acc);border-radius:20px;padding:0 12px;font-size:14px;font-weight:700}
+.big{font-size:26px;line-height:1.5;margin:10px 0 4px;font-weight:700}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none;display:inline-block}
+button.alt,.btn.alt{background:var(--ring);color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row span{flex:1}.row small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.bar{height:8px;background:var(--ring);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:480px}
+nav button{flex:1;background:none;color:var(--mute);padding:10px;border-radius:0}nav button.on{color:var(--acc);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div id="tabs"></div></nav>
+<script>
+const CATS=["🔬 علوم أساسية","🌍 الأرض والفضاء","🫀 الجسم والصحة","🏛️ التاريخ","🗺️ الجغرافيا","⚖️ الحكم والقانون","💰 الاقتصاد والمال","💻 التقنية والإنترنت","🧮 الرياضيات والمنطق","🎨 الفنون والأدب","🧠 الفلسفة والتفكير","🌐 الأديان والثقافات","🗣️ اللغة والتواصل","👥 النفس والمجتمع","🛠️ مهارات الحياة","📰 الوعي بالأخبار"];
+// TODO: grow to hundreds of topics, one JSON file per category, facts reviewed by a person (see PLAN)
+const T=[
+[0,"المنهج العلمي","طريقة لاختبار الأفكار: تلاحظ، تفترض تفسيرًا، تجرّبه، ثم تراجع النتيجة. العلم لا يطلب الثقة بل الدليل."],
+[0,"الذرّة","كل المواد مبنية من ذرات، وفي مركز الذرة نواة تدور حولها إلكترونات. اختلاف أعداد الجسيمات يصنع العناصر المختلفة."],
+[0,"الحمض النووي (DNA)","جزيء في خلايانا يحمل تعليمات بناء الجسم ونقل الصفات من الآباء إلى الأبناء."],
+[1,"الفصول الأربعة","تحدث بسبب ميل محور الأرض أثناء دورانها حول الشمس، وليس بسبب قربها أو بعدها عنها."],
+[1,"الصفائح التكتونية","قشرة الأرض مقسمة إلى صفائح كبيرة تتحرك ببطء، وحركتها تسبب الزلازل والبراكين وتكوّن الجبال."],
+[1,"مجرة درب التبانة","مجرتنا تضم مئات المليارات من النجوم، والشمس نجم واحد منها."],
+[2,"النوم","يحتاج معظم البالغين من سبع إلى تسع ساعات يوميًا، وفيه يرتب الدماغ الذكريات ويصلح الجسم نفسه."],
+[2,"اللقاحات","تدرّب جهاز المناعة على التعرف على الميكروب قبل أن يصيبك، فتحميك من أمراض خطيرة."],
+[2,"الإسعافات الأولية","تأكد من أمان المكان، اتصل بالإسعاف عند الخطر، واضغط على الجرح النازف بقطعة نظيفة."],
+[3,"الحضارات القديمة","ظهرت الحضارات الأولى قرب الأنهار، مثل بلاد الرافدين ومصر ووادي السند، لأن الماء سمح بالزراعة والاستقرار."],
+[3,"العصر الذهبي الإسلامي","ازدهرت العلوم من القرن الثامن حتى نحو القرن الثالث عشر الميلادي، ومن مراكزها بيت الحكمة في بغداد."],
+[3,"الثورة الصناعية","بدأت في بريطانيا في القرن الثامن عشر مع الآلة البخارية والمصانع، وغيّرت طريقة العمل والعيش في العالم."],
+[4,"القارات والمحيطات","في العالم سبع قارات وخمسة محيطات، والمحيط الهادئ أكبرها."],
+[4,"كيف تقرأ الخريطة","المقياس يخبرك بالمسافة، والمفتاح يشرح الرموز، وخطوط الطول والعرض تحدد أي مكان على الأرض."],
+[4,"عواصم الدول","معرفة العواصم الكبرى تساعدك على فهم الأخبار. ابدأ بدول منطقتك ثم الدول الكبرى."],
+[5,"أنواع الحكم","من أشهرها النظام الملكي والجمهوري، والبرلماني والرئاسي، وتختلف في من يملك السلطة وكيف يُختار."],
+[5,"حقوق الإنسان","حقوق يملكها كل إنسان لمجرد كونه إنسانًا، وأشهر وثيقة لها الإعلان العالمي لحقوق الإنسان عام 1948."],
+[5,"الأمم المتحدة","منظمة دولية تأسست عام 1945 للحفاظ على السلام والتعاون بين الدول، ومقرها نيويورك."],
+[6,"التضخم","ارتفاع عام في الأسعار مع الوقت، فتشتري بنفس المال أقل من قبل."],
+[6,"الميزانية الشخصية","اكتب دخلك ومصاريفك، وخصّص جزءًا للادخار قبل الإنفاق على الكماليات."],
+[6,"العرض والطلب","عندما يزيد الطلب على سلعة ويقل المعروض ترتفع أسعارها، والعكس صحيح."],
+[7,"كيف يعمل الإنترنت","شبكة ضخمة تربط الأجهزة وتقسّم المعلومات إلى حزم صغيرة تنتقل بين الخوادم حتى تصل إليك."],
+[7,"كلمات المرور الآمنة","استخدم كلمة طويلة مختلفة لكل حساب، وفعّل التحقق بخطوتين حيثما أمكن."],
+[7,"الذكاء الاصطناعي","برامج تتعلم من كميات كبيرة من البيانات لتنفذ مهامًا كالترجمة والتعرف على الصور، وقد تخطئ فلا تعتمد عليها دون تحقق."],
+[8,"النسبة المئوية","جزء من مئة. إذا كان الخصم 20% على سلعة ثمنها مئة فستدفع ثمانين."],
+[8,"الاحتمالات","رقم بين صفر وواحد يقيس إمكانية حدوث شيء. رمي عملة يعطي احتمال النصف لكل وجه."],
+[8,"المغالطات المنطقية","أخطاء في الاستدلال تبدو مقنعة، مثل مهاجمة الشخص بدل مناقشة فكرته."],
+[9,"الخط العربي","فن كتابة جميل له أنواع مثل النسخ والثلث والديواني والكوفي."],
+[9,"ألف ليلة وليلة","مجموعة حكايات شرقية قديمة ترويها شهرزاد للملك، وقد أثّرت في الأدب العالمي."],
+[9,"عمارة المساجد","تجمع القباب والمآذن والمحاريب والزخارف الهندسية، وتختلف أساليبها من بلد لآخر."],
+[10,"التفكير النقدي","أن تسأل عن الدليل قبل أن تقتنع، وتفرّق بين الحقيقة والرأي."],
+[10,"التحيز التأكيدي","ميل الإنسان لتصديق ما يوافق رأيه وتجاهل ما يخالفه. انتبه له عند القراءة."],
+[10,"سقراط وطريقة السؤال","فيلسوف يوناني اشتهر بطرح الأسئلة بدل إلقاء الإجابات ليساعد الناس على اكتشاف أفكارهم."],
+[11,"أديان العالم","من أبرز أديان العالم المسيحية والإسلام والهندوسية والبوذية واليهودية، ولكل منها كتب ومناسبات خاصة."],
+[11,"العادات بين الشعوب","تختلف العادات في التحية والهدايا والطعام، ومعرفتها تحميك من سوء الفهم."],
+[11,"الأعياد حول العالم","لكل ثقافة مناسباتها، مثل رأس السنة الصينية والعيدين عند المسلمين وديوالي عند الهندوس."],
+[12,"اللغة العربية","من أقدم اللغات الحية ويتحدث بها مئات الملايين، وتتميز بالاشتقاق من جذور ثلاثية غالبًا."],
+[12,"فن الإقناع","الإقناع الجيد يعتمد على الوضوح والأدلة واحترام المستمع، لا على رفع الصوت."],
+[12,"لغة الجسد","تعبيرات الوجه والوقفة والنظرات تنقل معاني، لكن لا تحكم على شخص من إشارة واحدة."],
+[13,"العادات","العادة سلوك يتكرر حتى يصبح تلقائيًا، وأسهل طريقة لبنائها البدء بخطوة صغيرة جدًا كل يوم."],
+[13,"الذاكرة","التكرار المتباعد يثبّت المعلومة أكثر من الحفظ دفعة واحدة."],
+[13,"وسائل التواصل الاجتماعي","قد تسرق وقتك وتجعلك تقارن نفسك بالآخرين. حدد لها وقتًا وأوقف الإشعارات غير المهمة."],
+[14,"إدارة الوقت","ابدأ بالمهم قبل العاجل غير المهم، وقسّم المهام الكبيرة إلى خطوات صغيرة."],
+[14,"تعلّم كيف تتعلم","اشرح ما تعلمته بكلماتك واختبر نفسك، فهذا أقوى من إعادة القراءة."],
+[14,"التفاوض","اعرف ما تريد وأقل ما تقبله قبل أن تبدأ، واستمع لحاجة الطرف الآخر."],
+[15,"المصدر الموثوق","تحقق من الجهة الناشرة، ومن وجود أدلة، وهل تنقل الخبر مصادر أخرى معروفة."],
+[15,"قراءة الأرقام في الأخبار","اسأل: من أين الرقم؟ وما حجم العينة؟ وبماذا نقارنه؟ الرقم وحده قد يخدع."],
+[15,"العناوين المضللة","العنوان المثير هدفه النقر. اقرأ الخبر كاملًا قبل أن تصدّق أو تشارك."]
+];
+const KEY="maarifa";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayNum=s=>Math.floor(Date.parse(s+"T00:00:00Z")/864e5);
+const dn=()=>dayNum(today());
+let S={cats:CATS.map((_,i)=>i),learned:{},custom:[],cur:null,rem:{on:false,h:20,m:0},tab:"today"};
+let msg="";
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const allT=()=>T.map((x,i)=>({id:"t"+i,c:x[0],t:x[1],s:x[2]})).concat(S.custom.map((x,i)=>({id:"c"+i,c:x.c,t:x.t,s:"فكرتك الخاصة. ابحث عنها واكتب ما تعلمته."})));
+function order(){const n={};const l=allT().filter(x=>S.cats.includes(x.c)).map(x=>{n[x.c]=(n[x.c]===undefined?-1:n[x.c])+1;return Object.assign({r:n[x.c]},x)});return l.sort((a,b)=>a.r-b.r||a.c-b.c)}
+const pool=()=>order().filter(x=>!S.learned[x.id]);
+function pick(off){const l=pool();return l.length?l[(dn()+off)%l.length]:null}
+function cur(){if(S.cur&&S.cur.d===today()){const f=allT().find(x=>x.id===S.cur.id);if(f)return f}
+const it=pick(0);S.cur=it?{d:today(),id:it.id,off:0}:null;save();return it}
+function streak(){const ds=new Set(Object.values(S.learned));let n=0,miss=0,t=dn();
+for(let i=0;i<400;i++){const k=new Date((t-i)*864e5).toISOString().slice(0,10);if(ds.has(k))n++;else if(i>0){miss++;if(miss>1)break}}return n}
+// ---- reminders (Android app only) ----
+const LN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+const hhmm=()=>String(S.rem.h).padStart(2,"0")+":"+String(S.rem.m).padStart(2,"0");
+async function setReminder(silent){const ln=LN();if(!ln){if(!silent){msg="التذكير يعمل داخل التطبيق المثبت على الهاتف فقط.";render()}return}
+try{const p=await ln.requestPermissions();if(p.display!=="granted"){msg="لم تسمح بالإشعارات. فعّلها من إعدادات الهاتف.";render();return}
+try{await ln.createChannel({id:"daily",name:"موضوع اليوم",importance:4})}catch(e){}
+const pend=await ln.getPending();if(pend.notifications&&pend.notifications.length)await ln.cancel({notifications:pend.notifications});
+const l=pool(),now=new Date(),arr=[];
+for(let i=0;i<14;i++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,S.rem.h,S.rem.m,0);if(at<=now)continue;
+const it=i===0?cur():(l.length?l[(dn()+i)%l.length]:null);
+arr.push({id:100+i,title:"موضوع اليوم 📚",body:it?CATS[it.c]+" · "+it.t:"افتح التطبيق وتعلّم شيئًا جديدًا",schedule:{at:at,allowWhileIdle:true},channelId:"daily"})}
+if(arr.length)await ln.schedule({notifications:arr});
+if(!silent){msg="تم ضبط التذكير الساعة "+hhmm()+" يوميًا.";render()}}
+catch(e){if(!silent){msg="تعذّر ضبط التذكير.";render()}}}
+async function testNote(){const ln=LN();if(!ln){msg="الاختبار يعمل داخل التطبيق المثبت فقط.";render();return}
+try{const p=await ln.requestPermissions();if(p.display!=="granted"){msg="لم تسمح بالإشعارات.";render();return}
+try{await ln.createChannel({id:"daily",name:"موضوع اليوم",importance:4})}catch(e){}
+await ln.schedule({notifications:[{id:999,title:"تجربة التذكير ✅",body:"التذكير يعمل.",schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:"daily"}]});
+msg="سيصلك إشعار تجريبي بعد ثوانٍ.";render()}catch(e){msg="تعذّر الاختبار.";render()}}
+// ---- views ----
+function links(t){const q=encodeURIComponent(t);return `<a class="btn alt" target="_blank" rel="noopener" href="https://ar.wikipedia.org/w/index.php?search=${q}">📖 اقرأ في ويكيبيديا</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">▶️ شاهد</a>`}
+function viewToday(){const it=cur();
+const top=`<h1>اليوم</h1><p class="sub">${streak()} يوم متتالٍ · تعلّمت ${Object.keys(S.learned).length} موضوعًا</p>`;
+if(!it)return top+`<div class="card"><p>لا توجد مواضيع جديدة. فعّل فئات أخرى أو أضف أفكارك من تبويب الفئات.</p></div>`;
+const dn_=!!S.learned[it.id];
+return top+`<div class="card"><span class="tag">${CATS[it.c]}</span><div class="big">${esc(it.t)}</div><p>${esc(it.s)}</p>
+<p class="sub">لمعرفة المزيد (روابط بحث، تحقق من المصدر):</p><div class="acts">${links(it.t)}</div></div>
+<div class="acts"><button id="ok">${dn_?"تعلّمتها ✓":"تعلّمتها"}</button><button class="alt" id="nx">موضوع آخر</button></div>`}
+function viewCats(){const done={},tot={};allT().forEach(x=>{tot[x.c]=(tot[x.c]||0)+1;if(S.learned[x.id])done[x.c]=(done[x.c]||0)+1});
+return `<h1>الفئات</h1><p class="sub">فعّل الفئات التي تريد أن تظهر في مواضيع اليوم.</p><div class="card">${CATS.map((c,i)=>`<label class="row"><input type="checkbox" data-c="${i}" ${S.cats.includes(i)?"checked":""}><span>${c}<small>${done[i]||0} من ${tot[i]||0}</small></span></label>`).join("")}</div>
+<div class="card"><h2>أضف فكرتك</h2><p class="sub">أي موضوع تريد تعلمه سيدخل في الدوران.</p>
+<select id="nc">${CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}</select><input id="nt" placeholder="مثال: كيف تعمل البورصة؟">
+<div class="acts"><button id="add">إضافة</button></div>
+${S.custom.length?`<p class="sub" style="margin-top:12px">أفكارك: ${S.custom.map(x=>esc(x.t)).join(" · ")}</p>`:""}</div>`}
+function viewRem(){return `<h1>التذكير</h1><p class="sub">إشعار يومي بموضوع اليوم.</p>
+<div class="card"><label class="row"><input type="checkbox" id="ron" ${S.rem.on?"checked":""}><span>تفعيل التذكير اليومي</span></label>
+<label class="sub" for="rt">وقت التذكير</label><input type="time" id="rt" value="${hhmm()}">
+<div class="acts"><button id="rs">حفظ وضبط التذكير</button><button class="alt" id="tn">تجربة إشعار</button></div>
+${msg?`<p class="sub" style="margin-top:10px;color:var(--gold)">${msg}</p>`:""}</div>
+<div class="card"><p class="sub">الإشعارات تُجدَّد كلما فتحت التطبيق وتغطي الأيام الأربعة عشر القادمة. افتح التطبيق مرة كل أسبوعين على الأقل.</p></div>`}
+function render(){document.getElementById("app").innerHTML={today:viewToday,cats:viewCats,rem:viewRem}[S.tab]();
+document.getElementById("tabs").innerHTML=[["today","اليوم"],["cats","الفئات"],["rem","التذكير"]].map(t=>`<button data-tab="${t[0]}" class="${S.tab===t[0]?"on":""}">${t[1]}</button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.tab){S.tab=b.dataset.tab;msg="";save();render();return}
+if(b.id==="ok"){const it=cur();if(it){if(S.learned[it.id])delete S.learned[it.id];else S.learned[it.id]=today()}save();render();return}
+if(b.id==="nx"){const c=S.cur||{off:0},o=(c.off||0)+1,it=pick(o);if(it){S.cur={d:today(),id:it.id,off:o}}save();render();if(S.rem.on)setReminder(true);return}
+if(b.id==="add"){const t=document.getElementById("nt").value.trim();if(t){S.custom.push({c:+document.getElementById("nc").value,t:t});save();render()}return}
+if(b.id==="rs"){S.rem.on=true;save();setReminder(false);return}
+if(b.id==="tn"){testNote()}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.c!==undefined){const i=+t.dataset.c;S.cats=S.cats.filter(x=>x!==i);if(t.checked)S.cats.push(i);save();return}
+if(t.id==="ron"){S.rem.on=t.checked;save();if(t.checked)setReminder(false);else{const ln=LN();if(ln)ln.getPending().then(p=>p.notifications.length&&ln.cancel({notifications:p.notifications})).catch(()=>{});msg="تم إيقاف التذكير.";render()}return}
+if(t.id==="rt"&&t.value){const[h,m]=t.value.split(":");S.rem.h=+h;S.rem.m=+m;save()}});
+render();if(S.rem.on)setReminder(true);
+</script>
+</body>
+</html>
